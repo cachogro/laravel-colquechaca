@@ -15,7 +15,7 @@
 
         <h2>Editar Transacción</h2>
 
-        <form action="{{ route('transacciones.update', $transaccion->id) }}" method="POST">
+        <form action="{{ route('transacciones.update', ['transaccione' => $transaccion->id]) }}" method="POST">
 
             @csrf
             @method('PUT')

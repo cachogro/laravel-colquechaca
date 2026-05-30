@@ -52,11 +52,9 @@
 
 </body>
 {{-- boton --}}
- <div class="mb-3">
+<div class="mb-3">
 
-    <a
-        href="{{ route('transacciones.create') }}"
-        class="btn btn-success">
+    <a href="{{ route('transacciones.create') }}" class="btn btn-success">
 
         Nueva Transacción
 
@@ -82,8 +80,7 @@
 
     <tbody>
 
-        @foreach($transacciones as $item)
-
+        @foreach ($transacciones as $item)
             <tr>
 
                 <td>
@@ -103,52 +100,43 @@
                 </td>
 
                 <td>
-                    Bs {{ number_format($item->monto,2) }}
+                    Bs {{ number_format($item->monto, 2) }}
                 </td>
 
                 <td>
 
-                    @if($item->tipo == 'ingreso')
-
+                    @if ($item->tipo == 'ingreso')
                         <span class="badge bg-success">
                             Ingreso
                         </span>
-
                     @else
-
                         <span class="badge bg-danger">
                             Egreso
                         </span>
-
                     @endif
 
                 </td>
 
                 <td>
-                    Bs {{ number_format($item->saldo,2) }}
+                    Bs {{ number_format($item->saldo, 2) }}
                 </td>
 
                 <td>
 
-                    <a
-                        href="{{ route('transacciones.edit',$item->id) }}"
-                        class="btn btn-warning btn-sm">
+                    <a href="{{ route('transacciones.edit', $item->id) }}" class="btn btn-warning btn-sm">
 
                         Editar
 
                     </a>
 
-                    <form
-                        action="{{ route('transacciones.destroy',$item->id) }}"
-                        method="POST"
+                    <form action="{{ route('transacciones.destroy', $item->id) }}" method="POST"
                         style="display:inline">
 
                         @csrf
                         @method('DELETE')
 
-                        <button
-                            onclick="return confirm('¿Eliminar registro?')"
-                            class="btn btn-danger btn-sm">
+                        <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('¿Eliminar registro?')">
 
                             Eliminar
 
@@ -159,7 +147,6 @@
                 </td>
 
             </tr>
-
         @endforeach
 
     </tbody>
@@ -175,7 +162,7 @@
 
             Total Ingresos:
             <strong>
-                Bs {{ number_format($totalIngresos,2) }}
+                Bs {{ number_format($totalIngresos, 2) }}
             </strong>
 
         </div>
@@ -188,7 +175,7 @@
 
             Total Egresos:
             <strong>
-                Bs {{ number_format($totalEgresos,2) }}
+                Bs {{ number_format($totalEgresos, 2) }}
             </strong>
 
         </div>
@@ -201,7 +188,7 @@
 
             Saldo Neto:
             <strong>
-                Bs {{ number_format($totalIngresos - $totalEgresos,2) }}
+                Bs {{ number_format($totalIngresos - $totalEgresos, 2) }}
             </strong>
 
         </div>
@@ -213,50 +200,38 @@
 <div>
     <form method="GET" action="{{ route('transacciones.index') }}">
 
-    <div class="row mb-3">
+        <div class="row mb-3">
 
-        <div class="col-md-3">
-            <input
-                type="text"
-                name="buscar"
-                class="form-control"
-                placeholder="Código o descripción"
-                value="{{ request('buscar') }}">
+            <div class="col-md-3">
+                <input type="text" name="buscar" class="form-control" placeholder="Código o descripción"
+                    value="{{ request('buscar') }}">
+            </div>
+
+            <div class="col-md-2">
+                <select name="tipo" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="ingreso">Ingreso</option>
+                    <option value="egreso">Egreso</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <input type="date" name="desde" class="form-control" value="{{ request('desde') }}">
+            </div>
+
+            <div class="col-md-2">
+                <input type="date" name="hasta" class="form-control" value="{{ request('hasta') }}">
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary">
+                    Buscar
+                </button>
+            </div>
+
         </div>
 
-        <div class="col-md-2">
-            <select name="tipo" class="form-select">
-                <option value="">Todos</option>
-                <option value="ingreso">Ingreso</option>
-                <option value="egreso">Egreso</option>
-            </select>
-        </div>
-
-        <div class="col-md-2">
-            <input
-                type="date"
-                name="desde"
-                class="form-control"
-                value="{{ request('desde') }}">
-        </div>
-
-        <div class="col-md-2">
-            <input
-                type="date"
-                name="hasta"
-                class="form-control"
-                value="{{ request('hasta') }}">
-        </div>
-
-        <div class="col-md-3">
-            <button class="btn btn-primary">
-                Buscar
-            </button>
-        </div>
-
-    </div>
-
-</form>
+    </form>
 </div>
 
 </html>

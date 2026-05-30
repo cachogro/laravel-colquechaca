@@ -80,7 +80,7 @@ class TransaccionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Transaccion $transaccion)
+    public function edit(Transaccion $transaccione)
     {
         $categorias = Categoria::orderBy('nombre')->get();
 
@@ -90,9 +90,9 @@ class TransaccionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdateTransaccionRequest $request, Transaccion $transaccion)
+    public function update(UpdateTransaccionRequest $request, Transaccion $transaccione)
     {
-        $transaccion->update([
+        $transaccione->update([
             'descripcion' => $request->descripcion,
             'monto' => $request->monto,
             'categoria_id' => $request->categoria_id,
@@ -104,13 +104,14 @@ class TransaccionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Transaccion $transaccion)
-    {
-        $transaccion->delete();
+  public function destroy(Transaccion $transaccione)
+{
+    $transaccione->delete();
 
-        return redirect()->route('transacciones.index')->with('success', 'Transacción eliminada');
-    }
-
+    return redirect()
+        ->route('transacciones.index')
+        ->with('success', 'Transacción eliminada');
+}
     public function create()
     {
         $categorias = Categoria::orderBy('nombre')->get();
@@ -118,23 +119,17 @@ class TransaccionController extends Controller
         return view('transacciones.create', compact('categorias'));
     }
 
+    public function store(StoreTransaccionRequest $request, TransaccionService $service)
+    {
+        Transaccion::create([
+            'codigo' => $service->generarCodigo(),
+            'fecha' => $request->fecha,
+            'descripcion' => $request->descripcion,
+            'monto' => $request->monto,
+            'tipo' => $request->tipo,
+            'categoria_id' => $request->categoria_id,
+        ]);
 
-    public function store(
-    StoreTransaccionRequest $request,
-    TransaccionService $service
-)
-{
-    Transaccion::create([
-        'codigo' => $service->generarCodigo(),
-        'fecha' => $request->fecha,
-        'descripcion' => $request->descripcion,
-        'monto' => $request->monto,
-        'tipo' => $request->tipo,
-        'categoria_id' => $request->categoria_id,
-    ]);
-
-    return redirect()
-        ->route('transacciones.index')
-        ->with('success', 'Transacción registrada');
-}
+        return redirect()->route('transacciones.index')->with('success', 'Transacción registrada');
+    }
 }
